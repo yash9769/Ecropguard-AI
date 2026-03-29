@@ -1,0 +1,7 @@
+{
+  "name": "LeafScan AI",
+  "description": "Instant leaf disease detection for Chickpea and Blackgram crops using AI.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
