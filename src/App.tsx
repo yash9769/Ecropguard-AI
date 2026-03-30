@@ -116,8 +116,8 @@ const TopAppBar = ({ mode, onModeToggle }: { mode: "chickpea" | "blackgram", onM
         <Leaf className="text-white w-5 h-5" />
       </div>
       <div>
-        <h1 className="font-serif italic text-2xl leading-none tracking-tight text-ink">LeafScan</h1>
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted">Field Intelligence v2.1</p>
+        <h1 className="font-heading font-bold text-2xl leading-none tracking-normal text-ink">Agrisense</h1>
+        <p className="text-base font-bold  tracking-normal text-gray-700">Field Intelligence v2.1</p>
       </div>
     </div>
     <button 
@@ -125,7 +125,7 @@ const TopAppBar = ({ mode, onModeToggle }: { mode: "chickpea" | "blackgram", onM
       className="flex items-center gap-3 bg-ink/5 hover:bg-ink/10 px-4 py-2 rounded-full transition-all group"
     >
       <div className="flex flex-col items-end">
-        <span className="text-[9px] font-bold uppercase tracking-widest text-muted group-hover:text-primary transition-colors">Crop Mode</span>
+        <span className="text-sm font-bold  tracking-normal text-gray-700 group-hover:text-primary transition-colors">Crop Mode</span>
         <span className="text-xs font-bold capitalize text-ink">{mode}</span>
       </div>
       <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm border border-ink/5">
@@ -154,7 +154,7 @@ const BottomNavBar = ({ active, onChange }: { active: Screen, onChange: (s: Scre
             onClick={() => onChange(tab.id as Screen)}
             className={cn(
               "relative flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300",
-              isActive ? "bg-white text-ink" : "text-white/50 hover:text-white"
+              isActive ? "bg-white text-ink" : "text-white/90 hover:text-white"
             )}
           >
             <Icon className={cn("w-5 h-5", isActive ? "scale-110" : "scale-100")} />
@@ -162,7 +162,7 @@ const BottomNavBar = ({ active, onChange }: { active: Screen, onChange: (s: Scre
               <motion.span 
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
-                className="text-xs font-bold uppercase tracking-widest"
+                className="text-xs font-bold  tracking-normal"
               >
                 {tab.label}
               </motion.span>
@@ -187,13 +187,13 @@ const HomeScreen = ({ onScan, setCropMode }: { onScan: () => void, setCropMode: 
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-2">
           <div className="h-px w-8 bg-primary"></div>
-          <span className="text-primary font-bold tracking-[0.3em] uppercase text-[10px]">Field Intelligence</span>
+          <span className="text-primary font-bold tracking-normal  text-base">Field Intelligence</span>
         </div>
-        <h2 className="font-serif italic text-5xl leading-[0.9] tracking-tight text-ink">
+        <h2 className="font-heading font-bold text-5xl leading-[0.9] tracking-normal text-ink">
           Instant Leaf <br/>
           <span className="text-primary">Detection.</span>
         </h2>
-        <p className="text-muted text-lg mt-2 max-w-xs font-light leading-relaxed">
+        <p className="text-gray-700 text-lg mt-2 max-w-xs font-light leading-relaxed">
           Professional-grade diagnostic tools for Chickpea & Blackgram crop protection.
         </p>
       </div>
@@ -212,13 +212,13 @@ const HomeScreen = ({ onScan, setCropMode }: { onScan: () => void, setCropMode: 
                 <Leaf className="text-primary w-8 h-8" />
               </div>
               <div className="flex flex-col items-end">
-                <span className="text-primary font-bold text-[10px] uppercase tracking-widest bg-secondary/30 px-3 py-1 rounded-full">Active</span>
-                <span className="text-[9px] font-bold text-muted uppercase tracking-widest mt-2">01</span>
+                <span className="text-primary font-bold text-base  tracking-normal bg-secondary/30 px-3 py-1 rounded-full">Active</span>
+                <span className="text-sm font-bold text-gray-700  tracking-normal mt-2">01</span>
               </div>
             </div>
             <div>
-              <h3 className="font-serif italic text-4xl text-ink mb-2">Chickpea</h3>
-              <p className="text-muted text-sm font-medium leading-relaxed opacity-70">Detect Blight, Rust, and Wilting symptoms with 98% precision.</p>
+              <h3 className="font-heading font-bold text-4xl text-ink mb-2">Chickpea</h3>
+              <p className="text-gray-700 text-sm font-medium leading-relaxed opacity-70">Detect Blight, Rust, and Wilting symptoms with 98% precision.</p>
             </div>
           </div>
           <div className="absolute bottom-[-10%] right-[-10%] opacity-10 group-hover:opacity-20 group-hover:scale-110 transition-all duration-700">
@@ -244,13 +244,13 @@ const HomeScreen = ({ onScan, setCropMode }: { onScan: () => void, setCropMode: 
                 <Leaf className="text-white w-8 h-8" />
               </div>
               <div className="flex flex-col items-end">
-                <span className="text-white font-bold text-[10px] uppercase tracking-widest bg-white/10 px-3 py-1 rounded-full">New</span>
-                <span className="text-[9px] font-bold text-white/40 uppercase tracking-widest mt-2">02</span>
+                <span className="text-white font-bold text-base  tracking-normal bg-white/10 px-3 py-1 rounded-full">New</span>
+                <span className="text-sm font-bold text-white/80  tracking-normal mt-2">02</span>
               </div>
             </div>
             <div>
-              <h3 className="font-serif italic text-4xl text-white mb-2">Blackgram</h3>
-              <p className="text-white/60 text-sm font-medium leading-relaxed">High-precision analysis for Vigna mungo leaf health monitoring.</p>
+              <h3 className="font-heading font-bold text-4xl text-white mb-2">Blackgram</h3>
+              <p className="text-white/90 text-sm font-medium leading-relaxed">High-precision analysis for Vigna mungo leaf health monitoring.</p>
             </div>
           </div>
           <div className="absolute bottom-[-10%] right-[-10%] opacity-10 group-hover:opacity-20 group-hover:scale-110 transition-all duration-700">
@@ -267,12 +267,12 @@ const HomeScreen = ({ onScan, setCropMode }: { onScan: () => void, setCropMode: 
 
     <section className="mt-16 mb-8 grid grid-cols-2 gap-px bg-ink/5 rounded-3xl overflow-hidden border border-ink/5">
       <div className="bg-white p-8">
-        <div className="text-primary font-serif italic text-5xl leading-none">98.4<span className="text-2xl not-italic ml-1">%</span></div>
-        <div className="text-muted text-[10px] uppercase tracking-[0.2em] font-bold mt-4">Accuracy Rate</div>
+        <div className="text-primary font-heading font-bold text-5xl leading-none">98.4<span className="text-2xl not-italic ml-1">%</span></div>
+        <div className="text-gray-700 text-base  tracking-normal font-bold mt-4">Accuracy Rate</div>
       </div>
       <div className="bg-white p-8">
-        <div className="text-ink font-serif italic text-5xl leading-none">12<span className="text-2xl not-italic ml-1">k+</span></div>
-        <div className="text-muted text-[10px] uppercase tracking-[0.2em] font-bold mt-4">Samples Scanned</div>
+        <div className="text-ink font-heading font-bold text-5xl leading-none">12<span className="text-2xl not-italic ml-1">k+</span></div>
+        <div className="text-gray-700 text-base  tracking-normal font-bold mt-4">Samples Scanned</div>
       </div>
     </section>
   </motion.div>
@@ -291,12 +291,12 @@ const ScanScreen = ({ onScanNow, cropMode }: { onScanNow: (source?: CameraSource
           <Leaf className="text-white w-5 h-5" />
         </div>
         <div>
-          <h1 className="text-white font-serif italic text-2xl tracking-tight leading-none">Field Scan</h1>
-          <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-white/50 mt-1">Active Sensor: 001</p>
+          <h1 className="text-white font-heading font-bold text-2xl tracking-normal leading-none">Field Scan</h1>
+          <p className="text-sm font-bold  tracking-normal text-white/90 mt-1">Active Sensor: 001</p>
         </div>
       </div>
       <div className="bg-white/10 backdrop-blur-xl px-4 py-2 rounded-full border border-white/20">
-        <span className="font-bold text-[10px] uppercase tracking-[0.2em] text-white">{cropMode} Mode</span>
+        <span className="font-bold text-base  tracking-normal text-white">{cropMode} Mode</span>
       </div>
     </header>
 
@@ -330,7 +330,7 @@ const ScanScreen = ({ onScanNow, cropMode }: { onScanNow: (source?: CameraSource
             <div className="w-16 h-16 rounded-full border border-white/20 mx-auto flex items-center justify-center">
               <div className="w-2 h-2 bg-primary rounded-full animate-ping"></div>
             </div>
-            <p className="text-white/40 text-[10px] font-bold uppercase tracking-[0.3em]">Align Leaf Texture</p>
+            <p className="text-white/80 text-base font-bold  tracking-normal">Align Leaf Texture</p>
           </div>
         </div>
       </div>
@@ -419,11 +419,11 @@ const AnalyzingScreen = ({ onComplete, image }: { onComplete: () => void, image:
 
           <div className="absolute top-12 left-12 right-12 bottom-12 border border-primary/30 rounded-2xl"></div>
           
-          <div className="absolute top-6 left-6 font-mono text-[8px] text-primary/80 tracking-widest uppercase">
+          <div className="absolute top-6 left-6 font-mono text-[8px] text-primary/80 tracking-normal ">
             Sensor_Data: Active<br/>
             Resolution: 4K_RAW
           </div>
-          <div className="absolute bottom-6 right-6 font-mono text-[8px] text-primary/80 tracking-widest uppercase text-right">
+          <div className="absolute bottom-6 right-6 font-mono text-[8px] text-primary/80 tracking-normal  text-right">
             Neural_Engine: v4.2<br/>
             Processing_Node: 0x7F
           </div>
@@ -433,11 +433,11 @@ const AnalyzingScreen = ({ onComplete, image }: { onComplete: () => void, image:
       <div className="w-full max-w-sm space-y-8">
         <div className="flex justify-between items-end">
           <div className="space-y-1">
-            <p className="text-primary font-bold text-[10px] uppercase tracking-[0.4em]">Analyzing Texture</p>
-            <h2 className="text-white font-serif italic text-3xl">Neural Processing</h2>
+            <p className="text-primary font-bold text-base  tracking-normal">Analyzing Texture</p>
+            <h2 className="text-white font-heading font-bold text-3xl">Neural Processing</h2>
           </div>
           <div className="text-right">
-            <span className="text-white font-serif italic text-5xl leading-none">{progress}</span>
+            <span className="text-white font-heading font-bold text-5xl leading-none">{progress}</span>
             <span className="text-primary font-bold text-xs ml-1">%</span>
           </div>
         </div>
@@ -450,7 +450,7 @@ const AnalyzingScreen = ({ onComplete, image }: { onComplete: () => void, image:
           />
         </div>
 
-        <div className="flex justify-between items-center text-[9px] font-bold uppercase tracking-[0.2em] text-white/30">
+        <div className="flex justify-between items-center text-sm font-bold  tracking-normal text-white/80">
           <span>Status: Decoding_Patterns</span>
           <span>ETA: {Math.max(0, Math.ceil((100 - progress) / 33))}s</span>
         </div>
@@ -480,11 +480,11 @@ const ResultScreen = ({ result, onTreatment, onScanAgain }: { result: ScanResult
         </div>
         <div className="absolute bottom-8 left-8 right-8 flex justify-between items-end">
           <div className="space-y-1">
-            <p className="text-white/60 text-[10px] font-bold uppercase tracking-[0.3em]">Sample_ID: {result.id.slice(-4)}</p>
-            <h3 className="text-white font-serif italic text-3xl leading-none capitalize">{result.crop} Leaf</h3>
+            <p className="text-white/90 text-base font-bold  tracking-normal">Sample_ID: {result.id.slice(-4)}</p>
+            <h3 className="text-white font-heading font-bold text-3xl leading-none capitalize">{result.crop} Leaf</h3>
           </div>
           <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-xl">
-            <span className="font-serif italic text-xl text-primary">{result.confidence}%</span>
+            <span className="font-heading font-bold text-xl text-primary">{result.confidence}%</span>
           </div>
         </div>
       </section>
@@ -493,19 +493,19 @@ const ResultScreen = ({ result, onTreatment, onScanAgain }: { result: ScanResult
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-2">
             <div className="h-px w-6 bg-primary"></div>
-            <span className="text-primary font-bold text-[10px] uppercase tracking-[0.2em]">Diagnosis Report</span>
+            <span className="text-primary font-bold text-base  tracking-normal">Diagnosis Report</span>
           </div>
           <div className={cn(
-            "px-4 py-1.5 rounded-full border text-[10px] font-bold uppercase tracking-widest",
+            "px-4 py-1.5 rounded-full border text-base font-bold  tracking-normal",
             result.severity === "high" ? "border-[#BA1A1A] text-[#BA1A1A] bg-[#BA1A1A]/5" : "border-primary text-primary bg-primary/5"
           )}>
             {result.severity} Risk Level
           </div>
         </div>
         
-        <h2 className="font-serif italic text-5xl leading-[0.9] tracking-tight text-ink">{result.diseaseName}</h2>
+        <h2 className="font-heading font-bold text-5xl leading-[0.9] tracking-normal text-ink">{result.diseaseName}</h2>
         
-        <p className="text-muted leading-relaxed text-lg font-light">
+        <p className="text-gray-700 leading-relaxed text-lg font-light">
           {result.description}
         </p>
 
@@ -513,16 +513,16 @@ const ResultScreen = ({ result, onTreatment, onScanAgain }: { result: ScanResult
           <div className="bg-ink/5 p-6 rounded-2xl border border-ink/5">
             <div className="flex items-center gap-2 mb-2">
               <AlertTriangle className="text-primary w-4 h-4" />
-              <span className="text-[9px] font-bold uppercase tracking-widest text-muted">Status</span>
+              <span className="text-sm font-bold  tracking-normal text-gray-700">Status</span>
             </div>
-            <p className="font-serif italic text-xl text-ink">Action Required</p>
+            <p className="font-heading font-bold text-xl text-ink">Action Required</p>
           </div>
           <div className="bg-ink/5 p-6 rounded-2xl border border-ink/5">
             <div className="flex items-center gap-2 mb-2">
               <HistoryIcon className="text-primary w-4 h-4" />
-              <span className="text-[9px] font-bold uppercase tracking-widest text-muted">Timestamp</span>
+              <span className="text-sm font-bold  tracking-normal text-gray-700">Timestamp</span>
             </div>
-            <p className="font-serif italic text-xl text-ink">{new Date(result.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
+            <p className="font-heading font-bold text-xl text-ink">{new Date(result.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
           </div>
         </div>
       </section>
@@ -530,14 +530,14 @@ const ResultScreen = ({ result, onTreatment, onScanAgain }: { result: ScanResult
       <section className="flex flex-col gap-4">
         <button 
           onClick={onTreatment}
-          className="w-full h-16 rounded-2xl bg-ink text-white font-bold text-sm uppercase tracking-[0.2em] flex items-center justify-center gap-3 shadow-xl active:scale-[0.98] transition-all"
+          className="w-full h-16 rounded-2xl bg-ink text-white font-bold text-sm  tracking-normal flex items-center justify-center gap-3 shadow-xl active:scale-[0.98] transition-all"
         >
           <span>View Protocol</span>
           <ArrowRight className="w-5 h-5" />
         </button>
         <button 
           onClick={onScanAgain}
-          className="w-full h-16 rounded-2xl border border-ink/10 bg-white text-ink font-bold text-sm uppercase tracking-[0.2em] flex items-center justify-center gap-3 hover:bg-ink/5 transition-all"
+          className="w-full h-16 rounded-2xl border border-ink/10 bg-white text-ink font-bold text-sm  tracking-normal flex items-center justify-center gap-3 hover:bg-ink/5 transition-all"
         >
           <Scan className="w-5 h-5" />
           <span>New Scan</span>
@@ -569,9 +569,9 @@ const TreatmentScreen = ({ result, onSave }: { result: ScanResult | null, onSave
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-2">
             <div className="h-px w-8 bg-primary"></div>
-            <span className="text-primary font-bold tracking-[0.3em] uppercase text-[10px]">Treatment Protocol</span>
+            <span className="text-primary font-bold tracking-normal  text-base">Treatment Protocol</span>
           </div>
-          <h2 className="font-serif italic text-5xl leading-[0.9] tracking-tight text-ink">{result.diseaseName}</h2>
+          <h2 className="font-heading font-bold text-5xl leading-[0.9] tracking-normal text-ink">{result.diseaseName}</h2>
           <div className="flex items-center gap-4 mt-2">
             <div className="flex -space-x-2">
               {[1, 2, 3].map(i => (
@@ -580,7 +580,7 @@ const TreatmentScreen = ({ result, onSave }: { result: ScanResult | null, onSave
                 </div>
               ))}
             </div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-muted">Verified by 1.2k Farmers</p>
+            <p className="text-base font-bold  tracking-normal text-gray-700">Verified by 1.2k Farmers</p>
           </div>
         </div>
       </section>
@@ -592,8 +592,8 @@ const TreatmentScreen = ({ result, onSave }: { result: ScanResult | null, onSave
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={cn(
-                "flex-1 py-4 px-2 font-bold text-[10px] uppercase tracking-[0.2em] transition-all text-center",
-                activeTab === tab ? "bg-ink text-white" : "bg-white text-muted hover:bg-ink/5"
+                "flex-1 py-4 px-2 font-bold text-base  tracking-normal transition-all text-center",
+                activeTab === tab ? "bg-ink text-white" : "bg-white text-gray-700 hover:bg-ink/5"
               )}
             >
               {tab}
@@ -605,12 +605,12 @@ const TreatmentScreen = ({ result, onSave }: { result: ScanResult | null, onSave
       <section className="space-y-12">
         {result.treatment[activeTab].map((step, index) => (
           <div key={index} className="group relative pl-12">
-            <div className="absolute left-0 top-0 font-serif italic text-5xl text-primary/20 group-hover:text-primary/40 transition-colors">
+            <div className="absolute left-0 top-0 font-heading font-bold text-5xl text-primary/20 group-hover:text-primary/40 transition-colors">
               0{index + 1}
             </div>
             <div className="space-y-3">
-              <h3 className="font-serif italic text-2xl text-ink leading-tight">{step.split(':')[0]}</h3>
-              <p className="text-muted text-base font-light leading-relaxed">
+              <h3 className="font-heading font-bold text-2xl text-ink leading-tight">{step.split(':')[0]}</h3>
+              <p className="text-gray-700 text-base font-light leading-relaxed">
                 {step.split(':').slice(1).join(':') || step}
               </p>
               <div className="h-px w-full bg-ink/5 mt-8"></div>
@@ -624,7 +624,7 @@ const TreatmentScreen = ({ result, onSave }: { result: ScanResult | null, onSave
           onClick={handleSave}
           disabled={isSaved}
           className={cn(
-            "w-full h-16 rounded-2xl font-bold text-sm uppercase tracking-[0.2em] flex items-center justify-center gap-3 shadow-2xl active:scale-[0.98] transition-all",
+            "w-full h-16 rounded-2xl font-bold text-sm  tracking-normal flex items-center justify-center gap-3 shadow-2xl active:scale-[0.98] transition-all",
             isSaved ? "bg-primary text-white cursor-not-allowed" : "bg-ink text-white"
           )}
         >
@@ -653,23 +653,23 @@ const LibraryScreen = ({ searchQuery, setSearchQuery }: { searchQuery: string, s
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-2">
             <div className="h-px w-8 bg-primary"></div>
-            <span className="text-primary font-bold tracking-[0.3em] uppercase text-[10px]">Disease Database</span>
+            <span className="text-primary font-bold tracking-normal  text-base">Disease Database</span>
           </div>
-          <h2 className="font-serif italic text-5xl leading-[0.9] tracking-tight text-ink">The Library.</h2>
-          <p className="text-muted text-lg mt-2 max-w-xs font-light leading-relaxed">
+          <h2 className="font-heading font-bold text-5xl leading-[0.9] tracking-normal text-ink">The Library.</h2>
+          <p className="text-gray-700 text-lg mt-2 max-w-xs font-light leading-relaxed">
             Comprehensive catalog of crop pathogens and health indicators.
           </p>
         </div>
       </section>
 
       <div className="relative mb-12 group">
-        <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-muted w-5 h-5 group-focus-within:text-primary transition-colors" />
+        <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-gray-700 w-5 h-5 group-focus-within:text-primary transition-colors" />
         <input 
           type="text" 
           placeholder="Search pathogens..." 
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full h-16 pl-16 pr-6 rounded-2xl bg-ink/5 border-none focus:ring-2 focus:ring-primary/20 text-ink font-medium placeholder:text-muted/50"
+          className="w-full h-16 pl-16 pr-6 rounded-2xl bg-ink/5 border-none focus:ring-2 focus:ring-primary/20 text-ink font-medium placeholder:text-gray-700/50"
         />
       </div>
 
@@ -686,8 +686,8 @@ const LibraryScreen = ({ searchQuery, setSearchQuery }: { searchQuery: string, s
             <div className="flex-1">
               <div className="flex justify-between items-start">
                 <div>
-                  <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted mb-1">0{index + 1} / {disease.type}</p>
-                  <h3 className="font-serif italic text-2xl text-ink leading-tight">{disease.name}</h3>
+                  <p className="text-sm font-bold  tracking-normal text-gray-700 mb-1">0{index + 1} / {disease.type}</p>
+                  <h3 className="font-heading font-bold text-2xl text-ink leading-tight">{disease.name}</h3>
                 </div>
                 <div className={cn(
                   "w-2 h-2 rounded-full",
@@ -695,7 +695,7 @@ const LibraryScreen = ({ searchQuery, setSearchQuery }: { searchQuery: string, s
                 )} />
               </div>
             </div>
-            <ArrowRight className="w-5 h-5 text-muted opacity-0 group-hover:opacity-100 group-hover:translate-x-2 transition-all" />
+            <ArrowRight className="w-5 h-5 text-gray-700 opacity-0 group-hover:opacity-100 group-hover:translate-x-2 transition-all" />
           </div>
         ))}
       </div>
@@ -714,13 +714,13 @@ const HistoryScreen = ({ history, onDelete }: { history: ScanResult[], onDelete:
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-2">
           <div className="h-px w-8 bg-primary"></div>
-          <span className="text-primary font-bold tracking-[0.3em] uppercase text-[10px]">Field Archives</span>
+          <span className="text-primary font-bold tracking-normal  text-base">Field Archives</span>
         </div>
         <div className="flex justify-between items-end">
-          <h2 className="font-serif italic text-5xl leading-[0.9] tracking-tight text-ink">The Records.</h2>
+          <h2 className="font-heading font-bold text-5xl leading-[0.9] tracking-normal text-ink">The Records.</h2>
           <div className="text-right">
-            <span className="text-ink font-serif italic text-4xl leading-none">{history.length}</span>
-            <span className="text-muted font-bold text-[10px] uppercase tracking-widest ml-1">Entries</span>
+            <span className="text-ink font-heading font-bold text-4xl leading-none">{history.length}</span>
+            <span className="text-gray-700 font-bold text-base  tracking-normal ml-1">Entries</span>
           </div>
         </div>
       </div>
@@ -729,8 +729,8 @@ const HistoryScreen = ({ history, onDelete }: { history: ScanResult[], onDelete:
     <div className="space-y-4">
       {history.length === 0 ? (
         <div className="text-center py-32 bg-ink/5 rounded-[2.5rem] border border-dashed border-ink/10">
-          <HistoryIcon className="w-12 h-12 text-muted/30 mx-auto mb-6" />
-          <p className="text-muted font-serif italic text-xl">No records found in archive.</p>
+          <HistoryIcon className="w-12 h-12 text-gray-700/30 mx-auto mb-6" />
+          <p className="text-gray-700 font-heading font-bold text-xl">No records found in archive.</p>
         </div>
       ) : (
         history.map((record) => (
@@ -745,15 +745,15 @@ const HistoryScreen = ({ history, onDelete }: { history: ScanResult[], onDelete:
             <div className="flex-1 flex flex-col justify-between">
               <div className="flex justify-between items-start">
                 <div>
-                  <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted mb-1">
+                  <p className="text-sm font-bold  tracking-normal text-gray-700 mb-1">
                     {new Date(record.timestamp).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                   </p>
-                  <h3 className="font-serif italic text-2xl text-ink leading-tight">{record.diseaseName}</h3>
-                  <p className="text-[10px] font-bold text-primary uppercase tracking-widest mt-1">{record.crop} • {record.severity} risk</p>
+                  <h3 className="font-heading font-bold text-2xl text-ink leading-tight">{record.diseaseName}</h3>
+                  <p className="text-base font-bold text-primary  tracking-normal mt-1">{record.crop} • {record.severity} risk</p>
                 </div>
                 <button 
                   onClick={() => onDelete(record.id)}
-                  className="p-2 text-muted/30 hover:text-[#BA1A1A] transition-colors"
+                  className="p-2 text-gray-700/30 hover:text-[#BA1A1A] transition-colors"
                 >
                   <Trash2 className="w-5 h-5" />
                 </button>
@@ -795,10 +795,10 @@ const SettingsScreen = () => {
             </div>
           </div>
           <div className="space-y-1">
-            <h2 className="font-serif italic text-4xl text-ink leading-none">Rajesh Kumar</h2>
-            <div className="flex items-center gap-2 text-muted">
+            <h2 className="font-heading font-bold text-4xl text-ink leading-none">Rajesh Kumar</h2>
+            <div className="flex items-center gap-2 text-gray-700">
               <MapPin className="w-4 h-4 text-primary" />
-              <p className="text-[10px] font-bold uppercase tracking-widest">Akola, Maharashtra</p>
+              <p className="text-base font-bold  tracking-normal">Akola, Maharashtra</p>
             </div>
           </div>
         </div>
@@ -808,7 +808,7 @@ const SettingsScreen = () => {
         <section>
           <div className="flex items-center gap-2 mb-6">
             <div className="h-px w-6 bg-primary"></div>
-            <span className="text-primary font-bold text-[10px] uppercase tracking-[0.2em]">Preferences</span>
+            <span className="text-primary font-bold text-base  tracking-normal">Preferences</span>
           </div>
           
           <div className="space-y-4">
@@ -818,8 +818,8 @@ const SettingsScreen = () => {
                   <Bell className="text-primary w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="font-serif italic text-xl text-ink leading-none">Disease Alerts</h3>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-muted mt-1">Instant outbreak warnings</p>
+                  <h3 className="font-heading font-bold text-xl text-ink leading-none">Disease Alerts</h3>
+                  <p className="text-base font-bold  tracking-normal text-gray-700 mt-1">Instant outbreak warnings</p>
                 </div>
               </div>
               <button 
@@ -842,8 +842,8 @@ const SettingsScreen = () => {
                   <Languages className="text-primary w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="font-serif italic text-xl text-ink leading-none">Language</h3>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-muted mt-1">Preferred interface language</p>
+                  <h3 className="font-heading font-bold text-xl text-ink leading-none">Language</h3>
+                  <p className="text-base font-bold  tracking-normal text-gray-700 mt-1">Preferred interface language</p>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -856,8 +856,8 @@ const SettingsScreen = () => {
                       language === lang ? "border-primary bg-primary/5" : "border-ink/5 bg-transparent hover:bg-ink/5"
                     )}
                   >
-                    <span className="block font-serif italic text-lg text-ink">{lang}</span>
-                    <span className="block text-[8px] font-bold uppercase tracking-widest text-muted mt-1">{lang === "English" ? "Default" : lang === "Hindi" ? "हिंदी" : lang === "Marathi" ? "मराठी" : "తెలుగు"}</span>
+                    <span className="block font-heading font-bold text-lg text-ink">{lang}</span>
+                    <span className="block text-[8px] font-bold  tracking-normal text-gray-700 mt-1">{lang === "English" ? "Default" : lang === "Hindi" ? "हिंदी" : lang === "Marathi" ? "मराठी" : "తెలుగు"}</span>
                   </button>
                 ))}
               </div>
@@ -871,12 +871,12 @@ const SettingsScreen = () => {
               <div className="w-12 h-12 bg-primary/5 rounded-2xl flex items-center justify-center">
                 <Info className="text-primary w-6 h-6" />
               </div>
-              <span className="font-serif italic text-xl text-ink">About LeafScan AI</span>
+              <span className="font-heading font-bold text-xl text-ink">About Agrisense AI</span>
             </div>
-            <ChevronRight className="text-muted group-hover:translate-x-2 transition-transform" />
+            <ChevronRight className="text-gray-700 group-hover:translate-x-2 transition-transform" />
           </button>
           
-          <button className="flex items-center justify-center gap-3 p-6 bg-[#BA1A1A]/5 text-[#BA1A1A] rounded-3xl font-bold text-[10px] uppercase tracking-[0.3em] hover:bg-[#BA1A1A]/10 transition-all border border-[#BA1A1A]/10">
+          <button className="flex items-center justify-center gap-3 p-6 bg-[#BA1A1A]/5 text-[#BA1A1A] rounded-3xl font-bold text-base  tracking-normal hover:bg-[#BA1A1A]/10 transition-all border border-[#BA1A1A]/10">
             <LogOut className="w-5 h-5" />
             <span>Sign Out of Session</span>
           </button>
