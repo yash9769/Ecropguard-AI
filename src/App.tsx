@@ -411,80 +411,70 @@ const ResultScreen = ({ result, onTreatment, onScanAgain }: { result: ScanResult
       initial={{ opacity: 0, x: 50 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -50 }}
-      className="pt-28 pb-32 px-6 max-w-lg mx-auto"
+      className="pt-24 pb-32 px-6 max-w-lg mx-auto min-h-screen"
     >
-      <section className="relative mb-12">
-        <div className="aspect-[4/5] w-full rounded-[2.5rem] overflow-hidden shadow-2xl border border-ink/5">
+      <section className="relative mb-6">
+        <div className="aspect-[4/3] w-full rounded-3xl overflow-hidden shadow-sm">
           <img 
             src={result.image} 
             alt="Result" 
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent"></div>
-        </div>
-        <div className="absolute bottom-8 left-8 right-8 flex justify-between items-end">
-          <div className="space-y-1">
-            <p className="text-white/90 text-base font-bold  tracking-normal">Sample_ID: {result.id.slice(-4)}</p>
-            <h3 className="text-white font-heading font-bold text-3xl leading-none capitalize">{result.crop} Leaf</h3>
-          </div>
-          <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-xl">
-            <span className="font-heading font-bold text-xl text-primary">{result.confidence}%</span>
+          <div className="absolute top-4 right-4">
+            <div className="bg-[#9c0a00] text-white px-3 py-1.5 rounded-[0.5rem] text-xs font-bold tracking-widest uppercase flex items-center gap-1.5 shadow-sm">
+              <AlertTriangle className="w-3.5 h-3.5" fill="white" />
+              CONFIRMED
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="mb-12 space-y-6">
-        <div className="flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <div className="h-px w-6 bg-primary"></div>
-            <span className="text-primary font-bold text-base  tracking-normal">Diagnosis Report</span>
-          </div>
-          <div className={cn(
-            "px-4 py-1.5 rounded-full border text-base font-bold  tracking-normal",
-            result.severity === "high" ? "border-[#BA1A1A] text-[#BA1A1A] bg-[#BA1A1A]/5" : "border-primary text-primary bg-primary/5"
-          )}>
-            {result.severity} Risk Level
-          </div>
-        </div>
-        
-        <h2 className="font-heading font-bold text-5xl leading-[0.9] tracking-normal text-ink">{result.diseaseName}</h2>
-        
-        <p className="text-gray-700 leading-relaxed text-lg font-light">
-          {result.description}
-        </p>
+      <section className="mb-8">
+        <p className="text-[#1A4524] text-xs font-bold tracking-widest uppercase mb-1">Diagnosis Result</p>
+        <h2 className="font-heading font-black text-4xl leading-[1.1] tracking-tight text-[#0F3516] uppercase break-words">
+          {result.diseaseName}
+        </h2>
+      </section>
 
-        <div className="grid grid-cols-2 gap-4 pt-4">
-          <div className="bg-ink/5 p-6 rounded-2xl border border-ink/5">
-            <div className="flex items-center gap-2 mb-2">
-              <AlertTriangle className="text-primary w-4 h-4" />
-              <span className="text-sm font-bold  tracking-normal text-gray-700">Status</span>
-            </div>
-            <p className="font-heading font-bold text-xl text-ink">Action Required</p>
-          </div>
-          <div className="bg-ink/5 p-6 rounded-2xl border border-ink/5">
-            <div className="flex items-center gap-2 mb-2">
-              <HistoryIcon className="text-primary w-4 h-4" />
-              <span className="text-sm font-bold  tracking-normal text-gray-700">Timestamp</span>
-            </div>
-            <p className="font-heading font-bold text-xl text-ink">{new Date(result.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
-          </div>
+      <section className="mb-8">
+        <p className="text-[#3E4E42] text-xs font-bold tracking-widest uppercase mb-4">What to do:</p>
+        
+        <div className="bg-white rounded-3xl p-6 space-y-6 shadow-sm">
+          {result.treatment.organic.slice(0, 2).map((step, index) => {
+            const [title, ...desc] = step.split(':');
+            return (
+              <div key={index} className="flex gap-4">
+                <div className="w-12 h-12 bg-[#1A4524] rounded-xl flex items-center justify-center shrink-0">
+                  {index === 0 ? <Scissors className="w-6 h-6 text-white" /> : <Droplets className="w-6 h-6 text-white" />}
+                </div>
+                <div>
+                  <h3 className="text-[#1A4524] font-bold text-[17px] leading-tight mb-2">
+                    {index + 1}. {title}
+                  </h3>
+                  <p className="text-[#4A5E4D] text-[15px] leading-relaxed font-medium">
+                    {desc.join(':').trim() || step}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
       <section className="flex flex-col gap-4">
         <button 
           onClick={onTreatment}
-          className="w-full h-16 rounded-2xl bg-ink text-white font-bold text-sm  tracking-normal flex items-center justify-center gap-3 shadow-xl active:scale-[0.98] transition-all"
+          className="w-full h-14 rounded-2xl bg-[#1A4524] text-white font-bold text-base tracking-widest flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition-all"
         >
-          <span>View Protocol</span>
-          <ArrowRight className="w-5 h-5" />
+          <span>DONE</span>
+          <CheckCircle2 className="w-5 h-5 fill-white text-[#1A4524]" />
         </button>
         <button 
           onClick={onScanAgain}
-          className="w-full h-16 rounded-2xl border border-ink/10 bg-white text-ink font-bold text-sm  tracking-normal flex items-center justify-center gap-3 hover:bg-ink/5 transition-all"
+          className="w-full h-14 rounded-2xl border-2 border-[#1A4524]/20 text-[#1A4524] bg-transparent font-bold text-base tracking-widest flex items-center justify-center gap-2 hover:bg-[#1A4524]/5 active:scale-[0.98] transition-all"
         >
           <Scan className="w-5 h-5" />
-          <span>New Scan</span>
+          <span>SCAN AGAIN</span>
         </button>
       </section>
     </motion.div>
@@ -974,7 +964,7 @@ export default function App() {
       case "analyzing":
         return <AnalyzingScreen onComplete={() => {}} image={capturedImage} />;
       case "result":
-        return <ResultScreen result={scanResult} onTreatment={() => setCurrentScreen("treatment")} onScanAgain={() => setCurrentScreen("scan")} />;
+        return <ResultScreen result={scanResult} onTreatment={() => { if(scanResult) saveToHistory(scanResult); setCurrentScreen("home"); }} onScanAgain={() => setCurrentScreen("scan")} />;
       case "treatment":
         return <TreatmentScreen result={scanResult} onSave={saveToHistory} />;
       case "library":
