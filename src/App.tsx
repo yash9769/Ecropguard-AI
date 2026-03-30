@@ -111,29 +111,17 @@ interface ScanResult {
 
 // --- Components ---
 
-const TopAppBar = ({ mode, onModeToggle }: { mode: "chickpea" | "blackgram", onModeToggle?: () => void }) => (
-  <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-ink/5 px-6 py-4 flex justify-between items-center">
+const TopAppBar = () => (
+  <header className="fixed top-0 left-0 right-0 z-50 bg-[#FAFAF5]/90 backdrop-blur-md border-b border-ink/5 px-6 py-4 flex justify-between items-center">
     <div className="flex items-center gap-3">
       <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center shadow-lg shadow-primary/20">
         <Leaf className="text-white w-5 h-5" />
       </div>
-      <div>
-        <h1 className="font-heading font-bold text-2xl leading-none tracking-normal text-ink">Agrisense</h1>
-        <p className="text-base font-bold  tracking-normal text-gray-700">Field Intelligence v2.1</p>
+      <div className="flex flex-col justify-center">
+        <h1 className="font-heading font-bold text-2xl leading-none tracking-tight text-ink">Agrisense</h1>
+        <p className="text-xs font-semibold tracking-wide text-gray-500">Field Intelligence v2.1</p>
       </div>
     </div>
-    <button 
-      onClick={onModeToggle}
-      className="flex items-center gap-3 bg-ink/5 hover:bg-ink/10 px-4 py-2 rounded-full transition-all group"
-    >
-      <div className="flex flex-col items-end">
-        <span className="text-sm font-bold  tracking-normal text-gray-700 group-hover:text-primary transition-colors">Crop Mode</span>
-        <span className="text-xs font-bold capitalize text-ink">{mode}</span>
-      </div>
-      <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm border border-ink/5">
-        <RefreshCw className="w-4 h-4 text-primary group-hover:rotate-180 transition-transform duration-500" />
-      </div>
-    </button>
   </header>
 );
 
@@ -226,29 +214,6 @@ const HomeScreen = ({ onScan, setCropMode }: { onScan: () => void, setCropMode: 
             </div>
             <div className="mt-auto">
               <p className="text-white/90 text-lg font-medium leading-relaxed pr-4">Detect Blight, Rust, and Wilting symptoms with 98% precision.</p>
-            </div>
-          </div>
-        </button>
-      </div>
-
-      <div className="relative group">
-        <button 
-          onClick={() => { setCropMode("blackgram"); onScan(); }}
-          className="relative w-full overflow-hidden flex flex-col text-left aspect-[4/5] bg-gray-900 rounded-[2.5rem] p-8 transition-all shadow-xl shadow-ink/10"
-        >
-          <img 
-            src="https://images.unsplash.com/photo-1596489390295-88698ee9b889?q=80&w=800&auto=format&fit=crop" 
-            alt="Blackgram Leaf" 
-            className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-overlay"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/60" />
-          <div className="z-10 flex flex-col h-full justify-between w-full">
-            <div className="flex justify-between items-start w-full">
-              <h3 className="font-heading font-bold text-4xl text-white tracking-wide">Blackgram</h3>
-              <span className="text-white font-bold text-sm bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full">Explore</span>
-            </div>
-            <div className="mt-auto">
-              <p className="text-white/90 text-lg font-medium leading-relaxed pr-4">High-precision analysis for Vigna mungo leaf health monitoring.</p>
             </div>
           </div>
         </button>
@@ -1027,7 +992,7 @@ export default function App() {
     <div className="min-h-screen bg-[#FAFAF5] font-sans text-[#1A1C19] selection:bg-[#CEECAD] selection:text-[#0E2000]">
       {/* Top Bar only on main screens */}
       {!["scan", "analyzing"].includes(currentScreen) && (
-        <TopAppBar mode={cropMode} onModeToggle={() => setCropMode(prev => prev === "chickpea" ? "blackgram" : "chickpea")} />
+        <TopAppBar />
       )}
       
       <main className="max-w-screen-xl mx-auto">
