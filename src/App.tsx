@@ -637,73 +637,95 @@ const LibraryScreen = ({ searchQuery, setSearchQuery }: { searchQuery: string, s
   );
 };
 
-const HistoryScreen = ({ history, onDelete }: { history: ScanResult[], onDelete: (id: string) => void }) => (
-  <motion.div 
-    initial={{ opacity: 0 }}
-    animate={{ opacity: 1 }}
-    exit={{ opacity: 0 }}
-    className="pt-28 pb-32 px-6 max-w-2xl mx-auto"
-  >
-    <section className="mb-12">
-      <div className="flex flex-col gap-4">
-        <div className="flex items-center gap-2">
-          <div className="h-px w-8 bg-primary"></div>
-          <span className="text-primary font-bold tracking-normal  text-base">Field Archives</span>
-        </div>
-        <div className="flex justify-between items-end">
-          <h2 className="font-heading font-bold text-5xl leading-[0.9] tracking-normal text-ink">The Records.</h2>
-          <div className="text-right">
-            <span className="text-ink font-heading font-bold text-4xl leading-none">{history.length}</span>
-            <span className="text-gray-700 font-bold text-base  tracking-normal ml-1">Entries</span>
-          </div>
-        </div>
-      </div>
-    </section>
+const HistoryScreen = ({ history, onDelete }: { history: ScanResult[], onDelete: (id: string) => void }) => {
+  const healthyCount = history.filter(h => h.severity === "low" || h.diseaseName.toLowerCase().includes("healthy") || h.diseaseName.toLowerCase().includes("optimal")).length;
 
-    <div className="space-y-4">
-      {history.length === 0 ? (
-        <div className="text-center py-32 bg-ink/5 rounded-[2.5rem] border border-dashed border-ink/10">
-          <HistoryIcon className="w-12 h-12 text-gray-700/30 mx-auto mb-6" />
-          <p className="text-gray-700 font-heading font-bold text-xl">No records found in archive.</p>
-        </div>
-      ) : (
-        history.map((record) => (
-          <div key={record.id} className="group relative bg-white rounded-3xl p-6 flex gap-6 shadow-sm border border-ink/5 hover:shadow-xl hover:shadow-ink/5 transition-all">
-            <div className="w-24 h-24 rounded-2xl overflow-hidden shadow-sm">
-              <img 
-                src={record.image} 
-                alt="Scan" 
-                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-              />
-            </div>
-            <div className="flex-1 flex flex-col justify-between">
-              <div className="flex justify-between items-start">
-                <div>
-                  <p className="text-sm font-bold  tracking-normal text-gray-700 mb-1">
-                    {new Date(record.timestamp).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-                  </p>
-                  <h3 className="font-heading font-bold text-2xl text-ink leading-tight">{record.diseaseName}</h3>
-                  <p className="text-base font-bold text-primary  tracking-normal mt-1">{record.crop} • {record.severity} risk</p>
-                </div>
-                <button 
-                  onClick={() => onDelete(record.id)}
-                  className="p-2 text-gray-700/30 hover:text-[#BA1A1A] transition-colors"
-                >
-                  <Trash2 className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-            <div className="absolute right-6 bottom-6 opacity-0 group-hover:opacity-100 transition-opacity">
-              <div className="w-10 h-10 rounded-full bg-ink text-white flex items-center justify-center">
-                <ArrowRight className="w-5 h-5" />
-              </div>
-            </div>
+  return (
+    <motion.div 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="pt-24 pb-32 px-6 max-w-lg mx-auto min-h-screen"
+    >
+      <section className="mb-8">
+        <h1 className="font-heading font-black text-[40px] text-[#0F3516] mb-3 tracking-tight">History</h1>
+        <p className="text-[#4A5E4D] text-[15px] font-semibold leading-relaxed max-w-[90%]">
+          Your previous diagnostic scans and health reports.
+        </p>
+      </section>
+
+      <section className="grid grid-cols-2 gap-4 mb-8">
+        <div className="bg-[#E3E8D5] rounded-tl-2xl rounded-tr-2xl rounded-bl-3xl rounded-br-2xl p-5 flex flex-col justify-between aspect-[5/4] shadow-sm">
+          <Leaf className="w-8 h-8 text-[#0F3516]" />
+          <div>
+            <h2 className="font-heading font-black text-3xl text-[#0F3516] tracking-tight">{history.length}</h2>
+            <p className="text-[#4A5E4D] text-[11px] font-black tracking-widest uppercase mt-0.5">Total Scans</p>
           </div>
-        ))
+        </div>
+        <div className="bg-[#0F3516] rounded-2xl flex flex-col justify-between aspect-[5/4] shadow-md p-5 pb-4">
+          <CheckCircle2 className="w-8 h-8 text-[#8CED9F] fill-transparent" />
+          <div>
+            <h2 className="font-heading font-black text-3xl text-white tracking-tight">{healthyCount}</h2>
+            <p className="text-[#8CED9F] text-[11px] font-bold tracking-widest uppercase mt-0.5">Healthy Crops</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="space-y-0">
+        {history.length === 0 ? (
+          <div className="text-center py-16 bg-[#FAFAF5]/50 rounded-3xl">
+            <HistoryIcon className="w-10 h-10 text-[#1A4524]/20 mx-auto mb-4" />
+            <p className="text-[#4A5E4D] font-bold">No records found.</p>
+          </div>
+        ) : (
+          [...history].reverse().map((record, index) => {
+            const isHealthy = record.severity === "low" || record.diseaseName.toLowerCase().includes("healthy") || record.diseaseName.toLowerCase().includes("optimal");
+            const isCritical = record.severity === "high";
+            
+            return (
+              <div key={record.id} className="group relative flex items-center justify-between py-5 border-b border-[#1A4524]/10 last:border-0">
+                <div className="flex items-center gap-4">
+                  <div className="w-[52px] h-[52px] rounded-[14px] overflow-hidden shrink-0 shadow-sm">
+                    <img 
+                      src={record.image} 
+                      alt="Scan" 
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    <h3 className="font-heading font-bold text-[17px] text-[#0F3516] leading-none mb-0.5">{record.diseaseName}</h3>
+                    <p className="text-[#4A5E4D] text-[13px] font-bold">
+                      {record.crop} • {new Date(record.timestamp).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })}
+                    </p>
+                  </div>
+                </div>
+                
+                <div className="flex items-center gap-3">
+                  <div className={cn(
+                    "px-2.5 py-1 rounded-[6px] text-[10px] font-black tracking-widest uppercase",
+                    isHealthy ? "bg-[#8CED9F] text-[#0F3516]" : 
+                    isCritical ? "bg-[#FFC4C4] text-[#9c0a00]" : 
+                    "bg-[#E3E8D5] text-[#4A5E4D]"
+                  )}>
+                    {isHealthy ? "HEALTHY" : isCritical ? "CRITICAL" : "MONITORED"}
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-[#1A4524]/30 shrink-0" />
+                </div>
+              </div>
+            );
+          })
+        )}
+      </section>
+
+      {history.length > 0 && (
+        <button className="w-full mt-6 py-4 rounded-full bg-[#FAFAF5] border border-[#1A4524]/5 flex items-center justify-center gap-2 text-[#0F3516] font-extrabold text-[15px] tracking-wide hover:bg-[#E3E8D5]/50 transition-colors">
+          <span>View Older Records</span>
+          <ChevronRight className="w-5 h-5 rotate-90 text-[#0F3516]" />
+        </button>
       )}
-    </div>
-  </motion.div>
-);
+    </motion.div>
+  );
+};
 
 const SettingsScreen = () => {
   const [language, setLanguage] = useState("English");
