@@ -20,6 +20,9 @@ import {
   Trash2, 
   Search,
   Flashlight,
+  Home,
+  User,
+  Sun,
   Image as ImageIcon,
   Info,
   Droplets,
@@ -29,8 +32,7 @@ import {
   X,
   Camera,
   Languages,
-  RefreshCw,
-  Home
+  RefreshCw
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/src/lib/utils";
@@ -39,7 +41,7 @@ import { Preferences } from '@capacitor/preferences';
 import { GoogleGenAI } from "@google/genai";
 
 // --- Gemini Setup ---
-const genAI = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
+const genAI = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY || "" });
 
 // --- Types ---
 
@@ -183,96 +185,73 @@ const HomeScreen = ({ onScan, setCropMode }: { onScan: () => void, setCropMode: 
     exit={{ opacity: 0, y: -20 }}
     className="pt-28 pb-32 px-6"
   >
-    <section className="mb-12">
-      <div className="flex flex-col gap-4">
-        <div className="flex items-center gap-2">
-          <div className="h-px w-8 bg-primary"></div>
-          <span className="text-primary font-bold tracking-normal  text-base">Field Intelligence</span>
+    <section className="mb-6">
+      <h2 className="font-heading font-bold text-[3.5rem] leading-[1] tracking-tight text-ink">
+        Instant Leaf <br/>
+        Detection.
+      </h2>
+    </section>
+
+    <section className="mb-8">
+      <div className="bg-white rounded-[2rem] p-5 shadow-lg shadow-ink/5 flex justify-between items-center border border-gray-100">
+        <div className="flex items-center gap-4">
+          <div className="bg-orange-100 w-12 h-12 rounded-full flex items-center justify-center">
+            <Sun className="text-orange-500 w-6 h-6" />
+          </div>
+          <div className="flex flex-col">
+            <span className="font-bold text-ink">Nashik, India</span>
+            <span className="text-xs font-semibold text-gray-500">Today 26°C - 30°C</span>
+          </div>
         </div>
-        <h2 className="font-heading font-bold text-5xl leading-[0.9] tracking-normal text-ink">
-          Instant Leaf <br/>
-          <span className="text-primary">Detection.</span>
-        </h2>
-        <p className="text-gray-700 text-lg mt-2 max-w-xs font-light leading-relaxed">
-          Professional-grade diagnostic tools for Chickpea & Blackgram crop protection.
-        </p>
+        <div className="font-heading text-4xl font-bold text-ink tracking-tighter">28°C</div>
       </div>
     </section>
 
-    <section className="grid grid-cols-1 gap-8">
+    <section className="grid grid-cols-1 gap-6">
       <div className="relative group">
-        <div className="absolute -inset-4 bg-primary/5 rounded-[2.5rem] scale-95 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-500"></div>
         <button 
           onClick={() => { setCropMode("chickpea"); onScan(); }}
-          className="relative w-full overflow-hidden flex flex-col text-left aspect-[4/5] bg-white rounded-[2rem] p-8 transition-all shadow-xl shadow-ink/5 border border-ink/5"
+          className="relative w-full overflow-hidden flex flex-col text-left aspect-[4/5] bg-gray-900 rounded-[2.5rem] p-8 transition-all shadow-2xl shadow-ink/10"
         >
-          <div className="z-10 flex flex-col h-full">
-            <div className="flex justify-between items-start mb-auto">
-              <div className="bg-primary/10 p-4 rounded-2xl">
-                <Leaf className="text-primary w-8 h-8" />
-              </div>
-              <div className="flex flex-col items-end">
-                <span className="text-primary font-bold text-base  tracking-normal bg-secondary/30 px-3 py-1 rounded-full">Active</span>
-                <span className="text-sm font-bold text-gray-700  tracking-normal mt-2">01</span>
-              </div>
+          <img 
+            src="https://images.unsplash.com/photo-1615811361523-6202addcfd44?q=80&w=800&auto=format&fit=crop" 
+            alt="Chickpea Leaf" 
+            className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-overlay"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/60" />
+          <div className="z-10 flex flex-col h-full justify-between w-full">
+            <div className="flex justify-between items-start w-full">
+              <h3 className="font-heading font-bold text-4xl text-white tracking-wide">Chickpea</h3>
+              <span className="text-white font-bold text-sm bg-[#1F7A36] px-4 py-1.5 rounded-full">Active</span>
             </div>
-            <div>
-              <h3 className="font-heading font-bold text-4xl text-ink mb-2">Chickpea</h3>
-              <p className="text-gray-700 text-sm font-medium leading-relaxed opacity-70">Detect Blight, Rust, and Wilting symptoms with 98% precision.</p>
+            <div className="mt-auto">
+              <p className="text-white/90 text-lg font-medium leading-relaxed pr-4">Detect Blight, Rust, and Wilting symptoms with 98% precision.</p>
             </div>
-          </div>
-          <div className="absolute bottom-[-10%] right-[-10%] opacity-10 group-hover:opacity-20 group-hover:scale-110 transition-all duration-700">
-            <img 
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz3uGRL0hbOUCRqZO0-6xVZLUyHKmR9rmJIxB8mYf2CO0bdsbkBhyAhucKCn2uTN0WH-mwNjo6vEkbwGZiEBWxmXonUarXOtHlYkw8y1R9glzn6dqIpyQ0jWRy_CwHoLy-DV2zrdDao_qV_yMfR2oUlptQICBx8FjvBBcZBU957s_AzNoQXqLeQhJQTMKBGlsK3akxrLFs_yDMXxxRnKkJnlTm9AJG_ZURxlAH1yqKxkgXnovlpmG2firEcJ8M1XsSPyyyHVl2Jjrm" 
-              alt="Chickpea" 
-              className="w-72 h-72 object-contain"
-              referrerPolicy="no-referrer"
-            />
           </div>
         </button>
       </div>
 
       <div className="relative group">
-        <div className="absolute -inset-4 bg-primary/5 rounded-[2.5rem] scale-95 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-500"></div>
         <button 
           onClick={() => { setCropMode("blackgram"); onScan(); }}
-          className="relative w-full overflow-hidden flex flex-col text-left aspect-[4/5] bg-ink rounded-[2rem] p-8 transition-all shadow-xl shadow-ink/20"
+          className="relative w-full overflow-hidden flex flex-col text-left aspect-[4/5] bg-gray-900 rounded-[2.5rem] p-8 transition-all shadow-xl shadow-ink/10"
         >
-          <div className="z-10 flex flex-col h-full">
-            <div className="flex justify-between items-start mb-auto">
-              <div className="bg-white/10 p-4 rounded-2xl">
-                <Leaf className="text-white w-8 h-8" />
-              </div>
-              <div className="flex flex-col items-end">
-                <span className="text-white font-bold text-base  tracking-normal bg-white/10 px-3 py-1 rounded-full">New</span>
-                <span className="text-sm font-bold text-white/80  tracking-normal mt-2">02</span>
-              </div>
+          <img 
+            src="https://images.unsplash.com/photo-1596489390295-88698ee9b889?q=80&w=800&auto=format&fit=crop" 
+            alt="Blackgram Leaf" 
+            className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-overlay"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/60" />
+          <div className="z-10 flex flex-col h-full justify-between w-full">
+            <div className="flex justify-between items-start w-full">
+              <h3 className="font-heading font-bold text-4xl text-white tracking-wide">Blackgram</h3>
+              <span className="text-white font-bold text-sm bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full">Explore</span>
             </div>
-            <div>
-              <h3 className="font-heading font-bold text-4xl text-white mb-2">Blackgram</h3>
-              <p className="text-white/90 text-sm font-medium leading-relaxed">High-precision analysis for Vigna mungo leaf health monitoring.</p>
+            <div className="mt-auto">
+              <p className="text-white/90 text-lg font-medium leading-relaxed pr-4">High-precision analysis for Vigna mungo leaf health monitoring.</p>
             </div>
-          </div>
-          <div className="absolute bottom-[-10%] right-[-10%] opacity-10 group-hover:opacity-20 group-hover:scale-110 transition-all duration-700">
-            <img 
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCggb9xbCCzThuDiNGlQFVsHCUPS7hKvaUCFqwnclzXDQmCOnRAiAnC22Yp2inb0yOriwuZ5_p6hR9aUnlTdsgiOmyxfmkESjNoErNfLne0a7MpqRQRx-zdLJNMw315iwVttfP5CG60BBX7gFpSC2VBRcdW6AaHH3kTTkDeS9M34-5nIB-MEiCJSOVi_Z-ecew05uuH92xbwQQ3y9iDlPOTLYCuQ-M51M79XHAtMITA4XVmy3stwCCFz_5cNyNQvAwLaG6MJHrsval5" 
-              alt="Blackgram" 
-              className="w-72 h-72 object-contain invert grayscale"
-              referrerPolicy="no-referrer"
-            />
           </div>
         </button>
-      </div>
-    </section>
-
-    <section className="mt-16 mb-8 grid grid-cols-2 gap-px bg-ink/5 rounded-3xl overflow-hidden border border-ink/5">
-      <div className="bg-white p-8">
-        <div className="text-primary font-heading font-bold text-5xl leading-none">98.4<span className="text-2xl not-italic ml-1">%</span></div>
-        <div className="text-gray-700 text-base  tracking-normal font-bold mt-4">Accuracy Rate</div>
-      </div>
-      <div className="bg-white p-8">
-        <div className="text-ink font-heading font-bold text-5xl leading-none">12<span className="text-2xl not-italic ml-1">k+</span></div>
-        <div className="text-gray-700 text-base  tracking-normal font-bold mt-4">Samples Scanned</div>
       </div>
     </section>
   </motion.div>

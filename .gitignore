@@ -11,3 +11,6 @@ venv/
 __pycache__/
 *.pyc
 *.pyo
+*.onnx
+*.pth
+patch_ui.py
