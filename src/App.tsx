@@ -39,6 +39,7 @@ import { cn } from "@/src/lib/utils";
 import { Camera as CapCamera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { Preferences } from '@capacitor/preferences';
 import { GoogleGenAI } from "@google/genai";
+import { useTranslation } from "react-i18next";
 
 // --- Gemini Setup ---
 const genAI = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY || "" });
@@ -166,61 +167,63 @@ const BottomNavBar = ({ active, onChange }: { active: Screen, onChange: (s: Scre
 
 // --- Screens ---
 
-const HomeScreen = ({ onScan, setCropMode }: { onScan: () => void, setCropMode: (m: "chickpea" | "blackgram") => void }) => (
-  <motion.div 
-    initial={{ opacity: 0, y: 20 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: -20 }}
-    className="pt-28 pb-32 px-6"
-  >
-    <section className="mb-6">
-      <h2 className="font-heading font-bold text-[3.5rem] leading-[1] tracking-tight text-ink">
-        Instant Leaf <br/>
-        Detection.
-      </h2>
-    </section>
+const HomeScreen = ({ onScan, onNavigate }: { onScan: () => void, onNavigate: (screen: Screen) => void }) => {
+  const { t, i18n } = useTranslation();
 
-    <section className="mb-8">
-      <div className="bg-white rounded-[2rem] p-5 shadow-lg shadow-ink/5 flex justify-between items-center border border-gray-100">
-        <div className="flex items-center gap-4">
-          <div className="bg-orange-100 w-12 h-12 rounded-full flex items-center justify-center">
-            <Sun className="text-orange-500 w-6 h-6" />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-bold text-ink">Nashik, India</span>
-            <span className="text-xs font-semibold text-gray-500">Today 26°C - 30°C</span>
-          </div>
-        </div>
-        <div className="font-heading text-4xl font-bold text-ink tracking-tighter">28°C</div>
+  const toggleLanguage = () => {
+    i18n.changeLanguage(i18n.language === 'en' ? 'mr' : 'en');
+  };
+
+  return (
+    <motion.div 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-0 bg-[#2b4c1e] flex flex-col"
+    >
+      {/* Abstract Background Gradient */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#3b6629] via-[#2b4c1e] to-[#1a2f12]"></div>
+        <div className="absolute top-[-20%] left-[-10%] w-[70%] h-[70%] bg-green-400/20 rounded-full blur-3xl mix-blend-overlay transform -rotate-45"></div>
+        <div className="absolute bottom-[-10%] right-[-10%] w-[80%] h-[80%] bg-lime-300/10 rounded-full blur-3xl mix-blend-overlay transform rotate-12"></div>
+        {/* Light rays effect */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-green-300/20 via-transparent to-transparent opacity-80 mix-blend-overlay"></div>
       </div>
-    </section>
 
-    <section className="grid grid-cols-1 gap-6">
-      <div className="relative group">
-        <button 
-          onClick={() => { setCropMode("chickpea"); onScan(); }}
-          className="relative w-full overflow-hidden flex flex-col text-left aspect-[4/5] bg-gray-900 rounded-[2.5rem] p-8 transition-all shadow-2xl shadow-ink/10"
-        >
-          <img 
-            src="https://images.unsplash.com/photo-1615811361523-6202addcfd44?q=80&w=800&auto=format&fit=crop" 
-            alt="Chickpea Leaf" 
-            className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-overlay"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/60" />
-          <div className="z-10 flex flex-col h-full justify-between w-full">
-            <div className="flex justify-between items-start w-full">
-              <h3 className="font-heading font-bold text-4xl text-white tracking-wide">Chickpea</h3>
-              <span className="text-white font-bold text-sm bg-[#1F7A36] px-4 py-1.5 rounded-full">Active</span>
-            </div>
-            <div className="mt-auto">
-              <p className="text-white/90 text-lg font-medium leading-relaxed pr-4">Detect Blight, Rust, and Wilting symptoms with 98% precision.</p>
-            </div>
-          </div>
+      {/* Top Action Buttons (Globe & History) */}
+      <div className="relative z-10 flex justify-end gap-3 px-6 pt-12">
+        <button onClick={toggleLanguage} className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white/90 border border-white/5 active:scale-95 transition-transform overflow-hidden relative">
+          {i18n.language === 'en' ? <span className="text-sm font-bold absolute font-heading text-green-100">EN</span> : <span className="text-sm font-bold absolute font-heading text-green-100">MR</span>}
+        </button>
+        <button onClick={() => onNavigate("history")} className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white/90 border border-white/5 active:scale-95 transition-transform">
+          <HistoryIcon className="w-5 h-5 text-green-100" />
         </button>
       </div>
-    </section>
-  </motion.div>
-);
+
+      {/* Middle Scanner UI */}
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-8">
+        <div className="w-full aspect-square max-w-sm rounded-[2.5rem] border border-green-300/30 bg-green-900/10 backdrop-blur-sm shadow-[inset_0_0_20px_rgba(134,239,172,0.1)]">
+          {/* Empty scanning frame */}
+        </div>
+        
+        <p className="mt-8 text-white/90 font-bold tracking-wide text-sm">
+          {t('place_leaf')}
+        </p>
+      </div>
+
+      {/* Bottom Scan Button */}
+      <div className="relative z-10 px-8 pb-12 w-full max-w-md mx-auto">
+        <button 
+          onClick={onScan}
+          className="w-full bg-[#1e4a24] hover:bg-[#153a1a] active:scale-[0.98] transition-all py-5 rounded-3xl flex items-center justify-center gap-3 shadow-xl border border-green-800/50"
+        >
+          <Scan className="w-6 h-6 text-white" />
+          <span className="text-white font-bold text-lg tracking-wider">{t('scan_leaf')}</span>
+        </button>
+      </div>
+    </motion.div>
+  );
+};
 
 const ScanScreen = ({ onScanNow, cropMode }: { onScanNow: (source?: CameraSource) => void, cropMode: string }) => (
   <motion.div 
@@ -980,7 +983,7 @@ export default function App() {
   const renderScreen = () => {
     switch (currentScreen) {
       case "home":
-        return <HomeScreen onScan={() => setCurrentScreen("scan")} setCropMode={setCropMode} />;
+        return <HomeScreen onScan={() => setCurrentScreen("scan")} onNavigate={setCurrentScreen} />;
       case "scan":
         return <ScanScreen onScanNow={takePhoto} cropMode={cropMode} />;
       case "analyzing":
@@ -996,14 +999,14 @@ export default function App() {
       case "settings":
         return <SettingsScreen />;
       default:
-        return <HomeScreen onScan={() => setCurrentScreen("scan")} setCropMode={setCropMode} />;
+        return <HomeScreen onScan={() => setCurrentScreen("scan")} onNavigate={setCurrentScreen} />;
     }
   };
 
   return (
     <div className="min-h-screen bg-[#FAFAF5] font-sans text-[#1A1C19] selection:bg-[#CEECAD] selection:text-[#0E2000]">
       {/* Top Bar only on main screens */}
-      {!["scan", "analyzing"].includes(currentScreen) && (
+      {!["home", "scan", "analyzing"].includes(currentScreen) && (
         <TopAppBar />
       )}
       
@@ -1014,7 +1017,7 @@ export default function App() {
       </main>
 
       {/* Bottom Nav only on main screens */}
-      {!["scan", "analyzing"].includes(currentScreen) && (
+      {!["home", "scan", "analyzing"].includes(currentScreen) && (
         <BottomNavBar active={currentScreen} onChange={setCurrentScreen} />
       )}
 

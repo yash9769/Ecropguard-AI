@@ -54,6 +54,8 @@ const resources = {
       yellow_mosaic: "Yellow Mosaic",
       scan_error: "Scan failed. Please try again.",
       inference_error: "Could not analyze the image. Please take a clearer photo.",
+      place_leaf: "Place leaf within frame",
+      scan_leaf: "SCAN LEAF"
     }
   },
   mr: {
@@ -107,6 +109,8 @@ const resources = {
       yellow_mosaic: "पिवळा मोझॅक",
       scan_error: "तपासणी अयशस्वी. पुन्हा प्रयत्न करा.",
       inference_error: "प्रतिमा विश्लेषण करता आले नाही. कृपया स्पष्ट फोटो काढा.",
+      place_leaf: "पानाची प्रतिमा फ्रेममध्ये ठेवा",
+      scan_leaf: "पान तपासा"
     }
   }
 };
